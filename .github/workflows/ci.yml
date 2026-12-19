@@ -30,6 +30,14 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           python -m pip install -e ".[dev]"
+      - name: Download the Java lock client with Maven (retries on network errors)
+        working-directory: tests/java
+        run: |
+          for i in 1 2 3; do
+            mvn -q -B -Dmaven.wagon.http.retryHandler.count=3 dependency:build-classpath -Dmdep.outputFile=classpath.txt && break
+            sleep 20
+          done
+          test -s classpath.txt
       - name: Test (including the Java client side by side)
         env:
           PYDYNAMOLOCK_REQUIRE_JAVA: "1"
