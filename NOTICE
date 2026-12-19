@@ -1,0 +1,11 @@
+pydynamolock
+Copyright 2026 Abdul Moueed Alvi
+
+This product is a Python port of the DynamoDB Lock Client for Java
+(https://github.com/awslabs/amazon-dynamodb-lock-client), which is licensed
+under the Apache License, Version 2.0 and carries this notice:
+
+  DynamoDB Lock Client
+  Copyright 2013 - 2017 Amazon.com, Inc. or its affiliates. All Rights Reserved.
+
+pydynamolock is not affiliated with or endorsed by Amazon Web Services.
